@@ -1,0 +1,17 @@
+services:
+  postgis:
+    image: postgis/postgis:18-3.6
+    platform: linux/amd64
+    container_name: gps-trilateration-postgres
+    environment:
+      POSTGRES_USER: gps
+      POSTGRES_PASSWORD: gps
+      POSTGRES_DB: gps
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./sql/00_ephemeris_function.sql:/docker-entrypoint-initdb.d/00_ephemeris_function.sql:ro
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:
